@@ -43,8 +43,11 @@ function Income({ setActiveMenu, activeMenu }) {
 
   //handle Add income
   const handleAddIncome = async (currentIncome) => {
-    console.log("Income added successfully", currentIncome);
+    //Api call for adding income
+    const res = await api.post(`${API_PATHS.INCOME.ADD_INCOME}`, currentIncome);
+
     setOpenAddIncomeModel(false);
+    console.log("Income added successfully", res.data);
   };
   //Delete Income
   const handleDeleteIncome = async () => {};

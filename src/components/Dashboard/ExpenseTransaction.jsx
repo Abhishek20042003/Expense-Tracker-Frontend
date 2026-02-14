@@ -14,6 +14,7 @@ function ExpenseTransaction({ transactions, onSeeMore }) {
       <div className="mt-6">
         {transactions?.slice(0, 5)?.map((item) => (
           <TransactionInfoCard
+            key={item._id}
             id={item._id}
             title={item.category}
             icon={item.icon}

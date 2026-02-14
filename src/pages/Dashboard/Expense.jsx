@@ -27,7 +27,7 @@ function Expense({ setActiveMenu, activeMenu }) {
         setExpenseData(response.data?.data);
       }
     } catch (error) {
-      console.log("something went wrong. Please try again.", error);
+      console.error("something went wrong. Please try again.", error);
     } finally {
       setLoading(false);
     }
@@ -36,12 +36,15 @@ function Expense({ setActiveMenu, activeMenu }) {
     fetchExpenseDetails();
     return () => {};
   }, []);
-  console.log(expenseData);
 
   //handle Add expense
   const handleAddExpense = async (currentExpense) => {
-    console.log("Expense added successfully", currentExpense);
-    setOpenAddExpenseModel(false);
+    //Api call for adding expense
+    const res = await api.post(
+      `${API_PATHS.EXPENSE.ADD_EXPENSE}`,
+      currentExpense,
+    );
+    setOpenExpenseModel(false);
   };
   //Delete expense
   const handleDeleteExpense = async () => {};

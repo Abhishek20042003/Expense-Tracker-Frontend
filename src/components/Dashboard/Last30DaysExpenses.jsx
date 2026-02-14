@@ -9,7 +9,7 @@ function Last30DaysExpenses({ data }) {
     setChartData(result);
     return () => {};
   }, [data]);
-  console.log("X", chartData);
+
   return (
     <div className="card col-span-1">
       <div className="flex items-center justify-between">

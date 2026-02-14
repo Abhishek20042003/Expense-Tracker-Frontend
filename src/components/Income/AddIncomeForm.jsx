@@ -1,6 +1,8 @@
 import React, { useState, useRef } from "react";
 import Input from "../Inputs/Input";
 import EmojiPickerPopup from "../EmojiPickerPopup";
+import IncomeSourceDropdown from "../Dropdown/IncomeSourceDropdown";
+
 const AddIncomeForm = ({ onAddIncome }) => {
   const [error, setError] = useState("");
   const [income, setIncome] = useState({
@@ -11,6 +13,7 @@ const AddIncomeForm = ({ onAddIncome }) => {
   });
 
   const dateRef = useRef(null);
+
   const handleChange = (key, value) => {
     setIncome((prev) => ({
       ...prev,
@@ -20,12 +23,12 @@ const AddIncomeForm = ({ onAddIncome }) => {
 
   const handleSubmit = () => {
     if (!income.source || !income.amount || !income.date) return;
+    console.log("hi");
 
     if (isNaN(Number(income.amount))) {
       setError("Amount must be number!");
       return;
     }
-
     onAddIncome({
       ...income,
       amount: Number(income.amount),
@@ -38,6 +41,7 @@ const AddIncomeForm = ({ onAddIncome }) => {
       date: "",
       icon: "",
     });
+    dateRef.current.value = "";
   };
 
   return (
@@ -47,12 +51,10 @@ const AddIncomeForm = ({ onAddIncome }) => {
         onSelect={(selectedIcon) => handleChange("icon", selectedIcon)}
       />
 
-      <Input
+      <IncomeSourceDropdown
         value={income.source}
         onChange={(src) => handleChange("source", src)}
         label="Income Source"
-        placeholder="Freelance, Salary, etc"
-        type="text"
       />
 
       <Input
@@ -71,6 +73,7 @@ const AddIncomeForm = ({ onAddIncome }) => {
             type="date"
             className="w-full bg-transparent outline-none"
             ref={dateRef}
+            onChange={() => handleChange("date", dateRef.current.value)}
           />
         </div>
       </div>

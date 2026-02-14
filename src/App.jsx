@@ -14,10 +14,11 @@ import UserProvider from "./context/UserContext";
 
 function App() {
   const [activeMenu, setActiveMenu] = useState("Dashboard");
+
   return (
     <div className="">
-      <UserProvider>
-        <Router>
+      <Router>
+        <UserProvider>
           <Routes>
             <Route path="/" element={<Root />} />
             <Route path="/login" exact element={<Login />} />
@@ -47,8 +48,8 @@ function App() {
               }
             />
           </Routes>
-        </Router>
-      </UserProvider>
+        </UserProvider>
+      </Router>
     </div>
   );
 }

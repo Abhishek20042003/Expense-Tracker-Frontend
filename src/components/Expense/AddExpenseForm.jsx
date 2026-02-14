@@ -1,6 +1,7 @@
 import React, { useState, useRef } from "react";
 import Input from "../Inputs/Input";
 import EmojiPickerPopup from "../EmojiPickerPopup";
+import ExpenseCategoryDropdown from "../Dropdown/ExpenseCategoryDropdown";
 
 const AddExpenseForm = ({ onAddExpense }) => {
   const [error, setError] = useState("");
@@ -48,14 +49,19 @@ const AddExpenseForm = ({ onAddExpense }) => {
         onSelect={(selectedIcon) => handleChange("icon", selectedIcon)}
       />
 
-      <Input
-        value={expense.source}
+      <ExpenseCategoryDropdown
+        value={expense.category}
         onChange={(src) => handleChange("category", src)}
         label="Expense Category"
-        placeholder="Food,Transport Shopping,Rent, etc"
-        type="text"
       />
 
+      {/* <Input
+        value={expense.amount}
+        onChange={(amt) => handleChange("amount", amt)}
+        label="Amount"
+        placeholder="1000000"
+        type="text"
+      /> */}
       <Input
         value={expense.amount}
         onChange={(amt) => handleChange("amount", amt)}
@@ -72,6 +78,7 @@ const AddExpenseForm = ({ onAddExpense }) => {
             type="date"
             className="w-full bg-transparent outline-none"
             ref={dateRef}
+            onChange={() => handleChange("date", dateRef.current.value)}
           />
         </div>
       </div>

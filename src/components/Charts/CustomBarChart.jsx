@@ -73,7 +73,6 @@ import {
 } from "recharts";
 
 function CustomBarChart({ data = [] }) {
-  console.log("DAta", data);
   const getBarColor = (index) => (index % 2 === 0 ? "#875cf5" : "#cfbefb");
 
   return (

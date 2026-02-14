@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa6";
 
 function Input({
@@ -12,6 +12,13 @@ function Input({
   const toggleShowPassword = () => {
     setShowPassword((prev) => !prev);
   };
+
+  const handleChange = (e) => {
+    if (onChange && typeof onChange === "function") {
+      onChange(e.target.value);
+    }
+  };
+
   return (
     <div>
       <label className="text-[13px] text-slate-800">{label}</label>
@@ -20,10 +27,10 @@ function Input({
           type={
             type === "password" ? (showPassword ? "text" : "password") : type
           }
-          name={type}
+          name={label || type}
           placeholder={placeholder}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
+          value={value || ""}
+          onChange={handleChange}
           className="w-full bg-transparent outline-none"
         />
 

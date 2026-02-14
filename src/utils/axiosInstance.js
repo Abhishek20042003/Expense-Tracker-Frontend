@@ -23,7 +23,7 @@ api.interceptors.request.use(
   },
   (error) => {
     return Promise.reject(error);
-  }
+  },
 );
 
 //Response Interceptor
@@ -37,7 +37,7 @@ api.interceptors.response.use(
       console.error("Server error.Please try again later");
     }
     return Promise.reject(error);
-  }
+  },
 );
 
 export default api;

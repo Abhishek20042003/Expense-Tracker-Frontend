@@ -59,7 +59,7 @@ function SignUp() {
         },
       });
 
-      const { token, createdUser } = response.data;
+      const { accessToken, createdUser } = response.data;
       updateUser(createdUser);
       localStorage.setItem("token", token);
       navigate("/dashboard");

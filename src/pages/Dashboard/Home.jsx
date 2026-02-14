@@ -43,7 +43,7 @@ function Home({ setActiveMenu, activeMenu }) {
     fetchDashboardData();
     return () => {};
   }, []);
-  console.log(dashboardData);
+
   return (
     <DashboardLayout activeMenu={activeMenu} setActiveMenu={setActiveMenu}>
       <div className="my-5 mx-auto">

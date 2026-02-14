@@ -38,9 +38,9 @@ function Login() {
         email,
         password,
       });
-      const { token, user } = response.data;
-      if (token) {
-        localStorage.setItem("token", token);
+      const { accessToken, user } = response.data;
+      if (accessToken) {
+        localStorage.setItem("token", accessToken);
         updateUser(user);
         navigate("/dashboard");
       }
@@ -52,6 +52,7 @@ function Login() {
       }
     }
   };
+
   return (
     <AuthLayout>
       <div className="lg:w-[70%] h-3/4 md:h-3/4 flex flex-col justify-center">

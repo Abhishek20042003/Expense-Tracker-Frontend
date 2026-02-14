@@ -3,6 +3,8 @@ import { SIDE_MENU_DATA } from "../../utils/data.js";
 import { userContext } from "../../context/UserContext.jsx";
 import { useNavigate } from "react-router-dom";
 import CharAvatar from "../Card/CharAvatar.jsx";
+import api from "../../utils/axiosInstance.js";
+import { API_PATHS } from "../../utils/apiPaths.js";
 
 function SideMenu({ activeMenu, setActiveMenu }) {
   const { user, cleanUser } = useContext(userContext);
@@ -19,7 +21,8 @@ function SideMenu({ activeMenu, setActiveMenu }) {
     navigate(route);
   }
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await api.post(API_PATHS.AUTH.LOGOUT);
     localStorage.clear();
     cleanUser();
     navigate("/login");
