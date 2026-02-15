@@ -34,10 +34,14 @@ function Login() {
 
       //Login API call
 
-      const response = await api.post(API_PATHS.AUTH.LOGIN, {
-        email,
-        password,
-      });
+      const response = await api.post(
+        API_PATHS.AUTH.LOGIN,
+        {
+          email,
+          password,
+        },
+        { withCredentials: true },
+      );
       const { accessToken, user } = response.data;
       if (accessToken) {
         localStorage.setItem("token", accessToken);
