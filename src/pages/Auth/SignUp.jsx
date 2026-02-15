@@ -50,18 +50,14 @@ function SignUp() {
       formData.append("email", email);
       formData.append("password", password);
       if (profilePic) {
-        formData.append("profileImageUrl", profilePic); // 🔑 KEY NAME MATTERS
+        formData.append("profileImageUrl", profilePic);
       }
 
-      const response = await api.post(API_PATHS.AUTH.REGISTER, formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
+      const response = await api.post(API_PATHS.AUTH.REGISTER, formData);
 
       const { accessToken, createdUser } = response.data;
       updateUser(createdUser);
-      localStorage.setItem("token", token);
+      localStorage.setItem("token", accessToken);
       navigate("/dashboard");
     } catch (error) {
       if (error.response && error.response.data.message) {
