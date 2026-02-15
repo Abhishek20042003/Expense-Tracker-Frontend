@@ -1,10 +1,5 @@
 import React, { useState } from "react";
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route,
-  Navigate,
-} from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Auth/Login";
 import SignUp from "./pages/Auth/SignUp";
 import Home from "./pages/Dashboard/Home";
@@ -17,39 +12,32 @@ function App() {
 
   return (
     <div className="">
-      <Router>
-        <UserProvider>
-          <Routes>
-            <Route path="/" element={<Root />} />
-            <Route path="/login" exact element={<Login />} />
-            <Route path="/signUp" exact element={<SignUp />} />
-            <Route
-              path="/dashboard"
-              exact
-              element={
-                <Home setActiveMenu={setActiveMenu} activeMenu={activeMenu} />
-              }
-            />
-            <Route
-              path="/income"
-              exact
-              element={
-                <Income setActiveMenu={setActiveMenu} activeMenu={activeMenu} />
-              }
-            />
-            <Route
-              path="/expense"
-              exact
-              element={
-                <Expense
-                  setActiveMenu={setActiveMenu}
-                  activeMenu={activeMenu}
-                />
-              }
-            />
-          </Routes>
-        </UserProvider>
-      </Router>
+      <Routes>
+        <Route path="/" element={<Root />} />
+        <Route path="/login" exact element={<Login />} />
+        <Route path="/signUp" exact element={<SignUp />} />
+        <Route
+          path="/dashboard"
+          exact
+          element={
+            <Home setActiveMenu={setActiveMenu} activeMenu={activeMenu} />
+          }
+        />
+        <Route
+          path="/income"
+          exact
+          element={
+            <Income setActiveMenu={setActiveMenu} activeMenu={activeMenu} />
+          }
+        />
+        <Route
+          path="/expense"
+          exact
+          element={
+            <Expense setActiveMenu={setActiveMenu} activeMenu={activeMenu} />
+          }
+        />
+      </Routes>
     </div>
   );
 }
