@@ -55,8 +55,8 @@ function SignUp() {
 
       const response = await api.post(API_PATHS.AUTH.REGISTER, formData);
 
-      const { accessToken, createdUser } = response.data;
-      updateUser(createdUser);
+      const { accessToken, user } = response.data;
+      updateUser(user);
       localStorage.setItem("token", accessToken);
       navigate("/dashboard");
     } catch (error) {
