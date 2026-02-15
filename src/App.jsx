@@ -45,9 +45,7 @@ function App() {
 export default App;
 
 const Root = () => {
-  //check if token exists in localStorage
   const isAuthenticated = !localStorage.getItem("token");
-
   return isAuthenticated ? (
     <Navigate to="/dashboard" />
   ) : (
