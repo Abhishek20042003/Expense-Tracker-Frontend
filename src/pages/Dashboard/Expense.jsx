@@ -6,6 +6,8 @@ import api from "../../utils/axiosInstance.js";
 import { API_PATHS } from "../../utils/apiPaths.js";
 import Modal from "../../components/Modal.jsx";
 import AddExpenseForm from "../../components/Expense/AddExpenseForm.jsx";
+import ExpenseList from "../../components/Expense/ExpenseList.jsx";
+
 function Expense({ setActiveMenu, activeMenu }) {
   const [openAddExpenseModel, setOpenExpenseModel] = useState(false);
   const [expenseData, setExpenseData] = useState([]);
@@ -16,6 +18,11 @@ function Expense({ setActiveMenu, activeMenu }) {
   });
 
   useUserAuth();
+
+  useEffect(() => {
+    fetchExpenseDetails();
+    return () => {};
+  }, []);
 
   //Get All expense details
   const fetchExpenseDetails = async () => {
@@ -32,10 +39,6 @@ function Expense({ setActiveMenu, activeMenu }) {
       setLoading(false);
     }
   };
-  useEffect(() => {
-    fetchExpenseDetails();
-    return () => {};
-  }, []);
 
   //handle Add expense
   const handleAddExpense = async (currentExpense) => {
@@ -44,13 +47,35 @@ function Expense({ setActiveMenu, activeMenu }) {
       `${API_PATHS.EXPENSE.ADD_EXPENSE}`,
       currentExpense,
     );
+    fetchExpenseDetails();
     setOpenExpenseModel(false);
   };
   //Delete expense
-  const handleDeleteExpense = async () => {};
+  const handleDeleteExpense = async (id) => {
+    console.log(id);
+    await api.delete(`${API_PATHS.EXPENSE.DELETE_EXPENSE(id)}`);
+    fetchExpenseDetails();
+  };
 
   //handle download expense details
-  const handleDownloadExpenseDetails = async () => {};
+  const handleDownloadExpenseDetails = async () => {
+    try {
+      const response = await api.get(API_PATHS.EXPENSE.DOWNLOAD_EXPENSE, {
+        responseType: "blob",
+      });
+
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "expense_details.xlsr");
+      document.body.append(link);
+      link.click();
+      link.parentNode.removeChild(link);
+      window.URL.removeObjectURL(url);
+    } catch (error) {
+      console.error("Error downloading expense details:", error);
+    }
+  };
   return (
     <DashboardLayout activeMenu={activeMenu} setActiveMenu={setActiveMenu}>
       <div className="my-5 mx-auto">
@@ -61,6 +86,11 @@ function Expense({ setActiveMenu, activeMenu }) {
               onAddExpense={() => setOpenExpenseModel(true)}
             />
           </div>
+          <ExpenseList
+            transactions={expenseData}
+            onDownload={(id) => handleDownloadExpenseDetails(id)}
+            onDelete={(id) => handleDeleteExpense(id)}
+          />
         </div>
         <Modal
           isOpen={openAddExpenseModel}
