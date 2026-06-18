@@ -1,4 +1,5 @@
-export const BASE_URL = "https://expense-tracker-backend-app-ezu5.onrender.com";
+// export const BASE_URL = "https://expense-tracker-backend-app-ezu5.onrender.com";
+export const BASE_URL = "https://expense-tracker-backend-8xee.onrender.com";
 export const API_PATHS = {
   AUTH: {
     LOGIN: "/api/v1/auth/login",

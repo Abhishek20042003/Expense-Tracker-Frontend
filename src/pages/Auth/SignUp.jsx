@@ -9,6 +9,7 @@ import { API_PATHS, BASE_URL } from "../../utils/apiPaths";
 import { userContext } from "../../context/UserContext.jsx";
 import uploadImage from "../../utils/uploadImage.js";
 
+
 //SignUp Components
 function SignUp() {
   const [profilePic, setProfilePic] = useState(null);
@@ -21,7 +22,7 @@ function SignUp() {
 
   async function handleSignUp(e) {
     e.preventDefault();
-
+  
     let profileImageUrl = "";
 
     if (!isValidEmail(email)) {
